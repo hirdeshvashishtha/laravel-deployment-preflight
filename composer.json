@@ -1,0 +1,20 @@
+{
+    "name": "hirdeshvashishtha/laravel-deployment-preflight",
+    "description": "Read-only deployment configuration checks for Laravel applications",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.2"
+    },
+    "autoload": {
+        "psr-4": {
+            "DeploymentPreflight\\": "src/"
+        }
+    },
+    "bin": [
+        "bin/preflight"
+    ],
+    "scripts": {
+        "test": "php tests/run.php"
+    }
+}

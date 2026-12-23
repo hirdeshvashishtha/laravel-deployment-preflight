@@ -1,0 +1,28 @@
+#!/usr/bin/env php
+<?php
+declare(strict_types=1);
+require __DIR__ . '/../src/Preflight.php';
+
+$options = getopt('', ['path:', 'env-file:', 'json', 'strict', 'help']);
+if (isset($options['help'])) {
+    echo "Usage: preflight [--path=DIR] [--env-file=FILE] [--json] [--strict]\n";
+    exit(0);
+}
+$checks = (new DeploymentPreflight\Preflight())->inspect(
+    $options['path'] ?? getcwd(),
+    getenv(),
+    $options['env-file'] ?? null
+);
+if (isset($options['json'])) {
+    echo json_encode($checks, JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR) . "\n";
+} else {
+    foreach ($checks as $check) {
+        echo strtoupper($check['status']) . ' ' . $check['name'] . ' — ' . $check['message'] . "\n";
+    }
+}
+foreach ($checks as $check) {
+    if ($check['status'] === 'error' || (isset($options['strict']) && $check['status'] === 'warn')) {
+        exit(1);
+    }
+}
+exit(0);
